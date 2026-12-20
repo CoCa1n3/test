@@ -1,0 +1,2040 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>FABIX — B2B-платформа</title>
+    <meta
+      name="claude:search"
+      content="FABIX: B2B-платформа для магазинов Узбекистана, заказывающих небольшие изделия, напечатанные на 3D-принтере. Вход по логину, каталог, корзина, заказы, долг и мини-панель администратора. Русский и узбекский языки, синий и зелёный стиль."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f2f7ff;
+        --card: #fff;
+        --ink: #0d1b4c;
+        --mut: #5b6b94;
+        --blue: #1f4fd8;
+        --navy: #0b2a7a;
+        --green: #1fa31f;
+        --line: #dbe5fa;
+        --bad: #c62828;
+        --warn: #fff4d6;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0a1330;
+          --card: #122050;
+          --ink: #eaf0ff;
+          --mut: #9fb0e0;
+          --blue: #5a86ff;
+          --navy: #7fa0ff;
+          --green: #4cd44c;
+          --line: #233470;
+          --bad: #ff7a7a;
+          --warn: #3a3210;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a1330;
+        --card: #122050;
+        --ink: #eaf0ff;
+        --mut: #9fb0e0;
+        --blue: #5a86ff;
+        --navy: #7fa0ff;
+        --green: #4cd44c;
+        --line: #233470;
+        --bad: #ff7a7a;
+        --warn: #3a3210;
+      }
+      * {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 16px/1.45 Nunito,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      .btn {
+        background: var(--blue);
+        color: #fff;
+        border: 0;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn.g {
+        background: var(--green);
+        color: #fff;
+      }
+      .btn.o {
+        background: transparent;
+        color: var(--blue);
+        border: 2px solid var(--blue);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .btn:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 2px;
+      }
+      input,
+      select {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 5;
+        background: var(--navy);
+        color: #fff;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-weight: 900;
+        font-size: 26px;
+        letter-spacing: -0.5px;
+      }
+      .logo b {
+        color: #6be26b;
+      }
+      nav {
+        display: flex;
+        gap: 4px;
+        flex: 1;
+        flex-wrap: wrap;
+      }
+      nav button {
+        background: none;
+        border: 0;
+        color: #cfdcff;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      nav button.on {
+        background: #fff;
+        color: var(--navy);
+      }
+      header .sm {
+        background: #ffffff22;
+        border: 0;
+        color: #fff;
+        border-radius: 10px;
+        padding: 8px 12px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h2 {
+        margin: 8px 0 14px;
+        font-size: 24px;
+        font-weight: 900;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 14px;
+      }
+      .pic {
+        height: 120px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #dbe8ff, #d4f5d4);
+        display: grid;
+        place-items: center;
+        font-size: 54px;
+        margin-bottom: 10px;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 99px;
+        padding: 2px 10px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .t-in {
+        background: #d6f5d6;
+        color: #0f6b0f;
+      }
+      .t-or {
+        background: #dbe6ff;
+        color: #1b3fa8;
+      }
+      .t-no {
+        background: #eee;
+        color: #666;
+      }
+      .price {
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--blue);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .sp {
+        justify-content: space-between;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        margin: 10px 0;
+        scrollbar-width: none;
+      }
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+      .chip {
+        white-space: nowrap;
+        border: 2px solid var(--line);
+        background: var(--card);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .chip.on {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+      }
+      .debt {
+        background: var(--warn);
+        border: 2px solid #f0b400;
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 14px;
+        font-weight: 700;
+      }
+      .login {
+        max-width: 380px;
+        margin: 8vh auto;
+        text-align: center;
+      }
+      .login .logo {
+        font-size: 56px;
+        color: var(--navy);
+      }
+      .login form {
+        display: grid;
+        gap: 10px;
+        text-align: left;
+      }
+      .err {
+        color: var(--bad);
+        font-weight: 700;
+        min-height: 22px;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        white-space: nowrap;
+      }
+      .q {
+        width: 70px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        background: var(--navy);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        z-index: 9;
+      }
+      .hint {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .btn {
+        transition:
+          transform 0.15s,
+          box-shadow 0.2s,
+          opacity 0.2s;
+      }
+      .btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px #1f4fd840;
+      }
+      .btn:active:not(:disabled) {
+        transform: scale(0.94);
+      }
+      .chips {
+        cursor: grab;
+      }
+      .chip {
+        transition:
+          background 0.25s,
+          color 0.25s,
+          transform 0.15s;
+      }
+      .chip:hover {
+        transform: translateY(-2px);
+      }
+      .chip.on {
+        animation: pop 0.3s;
+      }
+      .card {
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .grid .card {
+        animation: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+        animation-delay: calc(var(--i, 0) * 50ms);
+      }
+      .grid .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px #1f4fd826;
+      }
+      .card:hover .pic {
+        animation: wig 0.7s;
+      }
+      header .logo:hover {
+        animation: wig 0.7s;
+      }
+      h2 {
+        width: fit-content;
+      }
+      h2::after {
+        content: "";
+        display: block;
+        height: 4px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--blue), var(--green));
+        transform-origin: left;
+        animation: line 0.7s 0.1s both;
+      }
+      #app.enter > * {
+        animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      #app.enter > *:nth-child(2) {
+        animation-delay: 0.06s;
+      }
+      #app.enter > *:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      #app.enter > *:nth-child(n + 4) {
+        animation-delay: 0.18s;
+      }
+      #md {
+        animation: fade 0.2s;
+      }
+      #md > .card {
+        animation: pop 0.4s cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      .toast {
+        animation: tin 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+      }
+      .debt {
+        animation:
+          shake 0.6s,
+          glow 2.2s 1s 3;
+      }
+      .bump {
+        animation: bump 0.5s;
+      }
+      .tag.nw {
+        background: linear-gradient(90deg, #1f4fd8, #2fd12f, #1f4fd8);
+        background-size: 200% 100%;
+        color: #fff;
+        animation: shine 2.4s linear infinite;
+      }
+      .login .logo {
+        display: inline-block;
+        animation: drop 0.8s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+      }
+      .login .logo b {
+        display: inline-block;
+        animation: wig 2.5s 1s infinite;
+      }
+      .pr {
+        position: relative;
+        height: 46px;
+        width: 120px;
+        margin: 0 auto 6px;
+        border-bottom: 3px solid var(--line);
+      }
+      .pr i {
+        position: absolute;
+        display: block;
+      }
+      .pr .nz {
+        width: 14px;
+        height: 10px;
+        background: var(--navy);
+        border-radius: 2px 2px 7px 7px;
+        animation:
+          nzx 0.6s ease-in-out infinite alternate,
+          nzy 4s steps(8) infinite;
+      }
+      .pr .ob {
+        bottom: 0;
+        left: 40px;
+        width: 40px;
+        height: 0;
+        border-radius: 3px;
+        background: repeating-linear-gradient(
+          0deg,
+          var(--green) 0 3px,
+          #6be26b 3px 6px
+        );
+        animation: grow 4s steps(8) infinite;
+      }
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0.35;
+        z-index: -1;
+        pointer-events: none;
+        animation: drift 12s ease-in-out infinite alternate;
+      }
+      .b1 {
+        width: 300px;
+        height: 300px;
+        background: var(--blue);
+        top: -60px;
+        left: -60px;
+      }
+      .b2 {
+        width: 260px;
+        height: 260px;
+        background: var(--green);
+        bottom: -60px;
+        right: -40px;
+        animation-delay: -5s;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.88) translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes tin {
+        from {
+          opacity: 0;
+          transform: translate(-50%, 30px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+      @keyframes shake {
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-3px);
+        }
+        80% {
+          transform: translateX(3px);
+        }
+      }
+      @keyframes glow {
+        50% {
+          box-shadow: 0 0 0 6px #f0b40044;
+        }
+      }
+      @keyframes bump {
+        30% {
+          transform: scale(1.25) rotate(-6deg);
+        }
+        60% {
+          transform: scale(0.95);
+        }
+      }
+      @keyframes shine {
+        to {
+          background-position: -200% 0;
+        }
+      }
+      @keyframes line {
+        from {
+          transform: scaleX(0);
+        }
+      }
+      @keyframes drop {
+        from {
+          opacity: 0;
+          transform: translateY(-40px) scale(0.8);
+        }
+      }
+      @keyframes drift {
+        to {
+          transform: translate(60px, 40px) scale(1.2);
+        }
+      }
+      @keyframes wig {
+        0%,
+        40%,
+        100% {
+          transform: none;
+        }
+        10% {
+          transform: rotate(-10deg);
+        }
+        20% {
+          transform: rotate(10deg);
+        }
+        30% {
+          transform: rotate(-5deg);
+        }
+      }
+      @keyframes nzx {
+        from {
+          left: 36px;
+        }
+        to {
+          left: 70px;
+        }
+      }
+      @keyframes nzy {
+        from {
+          top: 36px;
+        }
+        to {
+          top: 8px;
+        }
+      }
+      @keyframes grow {
+        from {
+          height: 0;
+        }
+        to {
+          height: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hd"></div>
+    <main id="app"></main>
+    <div id="tt"></div>
+    <script>
+      const T = {
+        ru: {
+          go: "Войти",
+          login: "Логин",
+          pass: "Пароль",
+          show: "Показать пароль",
+          bad: "Неверный логин или пароль",
+          out: "Выйти",
+          cat: "Каталог",
+          cart: "Корзина",
+          ord: "Мои заказы",
+          fin: "Финансы",
+          all: "Все",
+          search: "Поиск по названию",
+          more: "Подробнее",
+          add: "В корзину",
+          in: "В наличии",
+          or: "Под заказ",
+          no: "Нет в продаже",
+          debtMsg:
+            "У вас есть неоплаченная задолженность. Оформление новых заказов временно недоступно.",
+          debt: "Задолженность",
+          empty: "Корзина пуста. Выберите товары в каталоге.",
+          total: "Итого",
+          items: "Изделий",
+          checkout: "Оформить заказ",
+          done: "Заказ оформлен",
+          noOrd: "Заказов пока нет",
+          pay: "Оплачено",
+          unpaid: "Не оплачено",
+          paidSum: "Оплаченные заказы",
+          payHist: "История платежей",
+          noPay: "Платежей пока нет",
+          deliv: "Доставка: до двух дней",
+          ready: "готово сразу",
+          make: "будет напечатано",
+          orders: "Заказы",
+          store: "Магазин",
+          status: "Статус",
+          payst: "Оплата",
+          amount: "Сумма, сум",
+          reg: "Принять оплату",
+          demo: "Демо-доступ: магазин — shop / shop123, админ — admin / admin123",
+          added: "Добавлено в корзину",
+          stat: {
+            new: "Новый",
+            accepted: "Принят",
+            processing: "В обработке",
+            waiting: "Ожидает изготовления",
+            production: "В производстве",
+            ready: "Готов к отправке",
+            shipping: "В доставке",
+            delivered: "Доставлен",
+            cancelled: "Отменён",
+          },
+          qty: "Кол-во",
+          date: "Дата",
+          sum: "Сумма",
+          debts: "Долги магазинов",
+          pos: "поз.",
+          paidOk: "Платёж зарегистрирован",
+          prods: "Товары и склад",
+          prodn: "Производство",
+          dlv: "Доставка",
+          pst: {
+            wait: "Ожидает печати",
+            making: "В производстве",
+            printed: "Печать завершена",
+            ready: "Готово к комплектации",
+            problem: "Проблема при изготовлении",
+          },
+          toShip: "Передать в доставку",
+          confirmD: "Подтвердить доставку",
+          noRows: "Пока ничего нет",
+          nm: "Название (RU)",
+          nm2: "Название (UZ)",
+          pr: "Цена, сум",
+          stk: "Склад, шт.",
+          catg: "Категория",
+          addp: "Добавить товар",
+          arch: "В архив",
+          rest: "Вернуть",
+          archd: "в архиве",
+          fillp: "Укажите название и цену",
+          delivd: "Доставленные",
+          by: "подтвердил",
+          cus: "3D-печать на заказ",
+          rname: "Что нужно изготовить",
+          rdim: "Желаемые размеры",
+          rmat: "Материал (если известен)",
+          rcm: "Комментарий",
+          rfile: "Фото и 3D-модели (до 10 МБ: jpg, png, stl, obj, 3mf)",
+          send: "Отправить заявку",
+          fillr: "Опишите, что нужно изготовить",
+          badf: "Недопустимый формат файла или размер больше 10 МБ",
+          sent: "Заявка отправлена",
+          cs: {
+            new: "Новая",
+            offered: "Ждёт вашего подтверждения",
+            confirmed: "Подтверждена",
+            declined: "Отклонена",
+          },
+          offer: "Предложение FABIX",
+          price: "Согласованная цена, сум",
+          days: "дн.",
+          accept: "Подтвердить",
+          decline: "Отказаться",
+          calc: "Себестоимость, сум (видна только администратору)",
+          cMat: "Материал",
+          cH: "Время печати",
+          cE: "Электричество",
+          cL: "Работа",
+          cost: "Себестоимость",
+          margin: "Маржа",
+          myReq: "Мои заявки",
+          offerBtn: "Отправить предложение",
+          srok: "Срок, дней",
+          stores: "Магазины",
+          nsName: "Название магазина",
+          nsPhone: "Телефон",
+          nsAddr: "Адрес",
+          addS: "Создать магазин",
+          block: "Заблокировать",
+          unblock: "Разблокировать",
+          delS: "Удалить",
+          sure: "Удалить? История заказов сохранится.",
+          ynY: "Да",
+          ynN: "Нет",
+          hasDebt: "Нельзя удалить магазин с задолженностью",
+          dupL: "Этот логин уже занят",
+          fillS:
+            "Укажите название, логин (латиница и цифры) и пароль от 6 символов",
+          blk: "Аккаунт заблокирован. Свяжитесь с FABIX",
+          active: "Активен",
+          blocked: "Заблокирован",
+        },
+        uz: {
+          go: "Kirish",
+          login: "Login",
+          pass: "Parol",
+          show: "Parolni ko‘rsatish",
+          bad: "Login yoki parol noto‘g‘ri",
+          out: "Chiqish",
+          cat: "Katalog",
+          cart: "Savat",
+          ord: "Buyurtmalarim",
+          fin: "Moliya",
+          all: "Hammasi",
+          search: "Nomi bo‘yicha qidirish",
+          more: "Batafsil",
+          add: "Savatga",
+          in: "Omborda bor",
+          or: "Buyurtma asosida",
+          no: "Sotuvda yo‘q",
+          debtMsg:
+            "Sizda to‘lanmagan qarz bor. Yangi buyurtma berish vaqtincha mumkin emas.",
+          debt: "Qarzdorlik",
+          empty: "Savat bo‘sh. Katalogdan mahsulot tanlang.",
+          total: "Jami",
+          items: "Mahsulotlar",
+          checkout: "Buyurtma berish",
+          done: "Buyurtma rasmiylashtirildi",
+          noOrd: "Hozircha buyurtmalar yo‘q",
+          pay: "To‘langan",
+          unpaid: "To‘lanmagan",
+          paidSum: "To‘langan buyurtmalar",
+          payHist: "To‘lovlar tarixi",
+          noPay: "Hozircha to‘lovlar yo‘q",
+          deliv: "Yetkazib berish: ikki kungacha",
+          ready: "darhol tayyor",
+          make: "chop etiladi",
+          orders: "Buyurtmalar",
+          store: "Do‘kon",
+          status: "Holat",
+          payst: "To‘lov",
+          amount: "Summa, so‘m",
+          reg: "To‘lovni qabul qilish",
+          demo: "Demo: do‘kon — shop / shop123, admin — admin / admin123",
+          added: "Savatga qo‘shildi",
+          stat: {
+            new: "Yangi",
+            accepted: "Qabul qilindi",
+            processing: "Jarayonda",
+            waiting: "Tayyorlash kutilmoqda",
+            production: "Ishlab chiqarilmoqda",
+            ready: "Jo‘natishga tayyor",
+            shipping: "Yo‘lda",
+            delivered: "Yetkazildi",
+            cancelled: "Bekor qilindi",
+          },
+          qty: "Soni",
+          date: "Sana",
+          sum: "Summa",
+          debts: "Do‘konlar qarzi",
+          pos: "ta",
+          paidOk: "To‘lov qayd etildi",
+          prods: "Mahsulot va ombor",
+          prodn: "Ishlab chiqarish",
+          dlv: "Yetkazib berish",
+          pst: {
+            wait: "Chop etish kutilmoqda",
+            making: "Ishlab chiqarilmoqda",
+            printed: "Chop etildi",
+            ready: "Komplektatsiyaga tayyor",
+            problem: "Tayyorlashda muammo",
+          },
+          toShip: "Yetkazishga topshirish",
+          confirmD: "Yetkazilganini tasdiqlash",
+          noRows: "Hozircha hech narsa yo‘q",
+          nm: "Nomi (RU)",
+          nm2: "Nomi (UZ)",
+          pr: "Narxi, so‘m",
+          stk: "Ombor, dona",
+          catg: "Kategoriya",
+          addp: "Mahsulot qo‘shish",
+          arch: "Arxivga",
+          rest: "Qaytarish",
+          archd: "arxivda",
+          fillp: "Nomi va narxini kiriting",
+          delivd: "Yetkazilganlar",
+          by: "tasdiqladi",
+          cus: "Buyurtma bo‘yicha 3D-chop",
+          rname: "Nima tayyorlash kerak",
+          rdim: "Kerakli o‘lchamlar",
+          rmat: "Material (agar ma‘lum bo‘lsa)",
+          rcm: "Izoh",
+          rfile: "Rasm va 3D-modellar (10 MB gacha: jpg, png, stl, obj, 3mf)",
+          send: "Arizani yuborish",
+          fillr: "Nima tayyorlash kerakligini yozing",
+          badf: "Fayl formati yaroqsiz yoki 10 MB dan katta",
+          sent: "Ariza yuborildi",
+          cs: {
+            new: "Yangi",
+            offered: "Tasdiqlashingiz kutilmoqda",
+            confirmed: "Tasdiqlandi",
+            declined: "Rad etildi",
+          },
+          offer: "FABIX taklifi",
+          price: "Kelishilgan narx, so‘m",
+          days: "kun",
+          accept: "Tasdiqlash",
+          decline: "Rad etish",
+          calc: "Tannarx, so‘m (faqat administratorga ko‘rinadi)",
+          cMat: "Material",
+          cH: "Chop etish vaqti",
+          cE: "Elektr",
+          cL: "Ish haqi",
+          cost: "Tannarx",
+          margin: "Foyda",
+          myReq: "Mening arizalarim",
+          offerBtn: "Taklif yuborish",
+          srok: "Muddat, kun",
+          stores: "Do‘konlar",
+          nsName: "Do‘kon nomi",
+          nsPhone: "Telefon",
+          nsAddr: "Manzil",
+          addS: "Do‘kon yaratish",
+          block: "Bloklash",
+          unblock: "Blokdan chiqarish",
+          delS: "O‘chirish",
+          sure: "O‘chirilsinmi? Buyurtmalar tarixi saqlanadi.",
+          ynY: "Ha",
+          ynN: "Yo‘q",
+          hasDebt: "Qarzi bor do‘konni o‘chirib bo‘lmaydi",
+          dupL: "Bu login band",
+          fillS:
+            "Nom, login (lotin harflari va raqamlar) va kamida 6 belgili parol kiriting",
+          blk: "Akkaunt bloklangan. FABIX bilan bog‘laning",
+          active: "Faol",
+          blocked: "Bloklangan",
+        },
+      };
+      const CATS = [
+        ["toys", "Игрушки и фигурки", "O‘yinchoqlar va figuralar"],
+        ["keys", "Брелоки", "Brelоklar"],
+        ["home", "Предметы интерьера", "Interyer buyumlari"],
+        ["auto", "Автоаксессуары", "Avto aksessuarlar"],
+        ["tech", "Технические детали", "Texnik detallar"],
+        ["org", "Органайзеры", "Organayzerlar"],
+      ];
+      const P = [
+        {
+          id: 1,
+          c: "toys",
+          ru: "Фигурка «Панда»",
+          uz: "«Panda» figurasi",
+          p: 45000,
+          s: 12,
+          e: "🐼",
+          n: 1,
+        },
+        {
+          id: 2,
+          c: "keys",
+          ru: "Брелок «Шестерёнка»",
+          uz: "«Tishli g‘ildirak» breloki",
+          p: 12000,
+          s: 40,
+          e: "⚙️",
+          n: 0,
+        },
+        {
+          id: 3,
+          c: "home",
+          ru: "Подставка для телефона",
+          uz: "Telefon tagligi",
+          p: 38000,
+          s: 0,
+          e: "📱",
+          n: 1,
+        },
+        {
+          id: 4,
+          c: "auto",
+          ru: "Держатель в авто",
+          uz: "Avto ushlagich",
+          p: 55000,
+          s: 6,
+          e: "🚗",
+          n: 0,
+        },
+        {
+          id: 5,
+          c: "tech",
+          ru: "Шестерня 40 мм",
+          uz: "Tishli g‘ildirak 40 mm",
+          p: 18000,
+          s: 0,
+          e: "🔩",
+          n: 0,
+        },
+        {
+          id: 6,
+          c: "org",
+          ru: "Органайзер для стола",
+          uz: "Stol organayzeri",
+          p: 72000,
+          s: 4,
+          e: "🗂️",
+          n: 1,
+        },
+        {
+          id: 7,
+          c: "home",
+          ru: "Кашпо «Куб»",
+          uz: "«Kub» guldoni",
+          p: 29000,
+          s: 15,
+          e: "🪴",
+          n: 0,
+        },
+        {
+          id: 8,
+          c: "toys",
+          ru: "Дракон гибкий",
+          uz: "Egiluvchan ajdaho",
+          p: 64000,
+          s: -1,
+          e: "🐉",
+          n: 0,
+        },
+      ];
+      const S = {
+        lang: "ru",
+        user: null,
+        view: "cat",
+        cat: "all",
+        q: "",
+        cart: {},
+        modal: null,
+        orders: [
+          {
+            id: "FX-0001",
+            sid: 1,
+            date: "2026-12-10",
+            st: "delivered",
+            items: [{ pid: 2, q: 10, pr: 12000, mk: 0 }],
+            total: 120000,
+          },
+        ],
+        pays: [{ sid: 1, d: "2026-12-12", a: 120000, m: "Наличные" }],
+        reqs: [],
+        sid: 1,
+        stores: [
+          {
+            id: 1,
+            name: "Shop",
+            phone: "+998 90 000 00 00",
+            addr: "Ташкент",
+            login: "shop",
+            pw: "shop123",
+            st: "active",
+          },
+        ],
+      };
+      let seq = 2;
+      const t = (k) => T[S.lang][k],
+        $ = (s) => document.querySelector(s);
+      const m = (n) =>
+        n.toLocaleString("ru-RU") + (S.lang == "ru" ? " сум" : " so‘m");
+      const pn = (p) => (S.lang == "ru" ? p.ru : p.uz);
+      const stat = (p) =>
+        p.s < 0 ? ["no", "t-no"] : p.s > 0 ? ["in", "t-in"] : ["or", "t-or"];
+      const debt = (s = S.sid) =>
+        S.orders
+          .filter((o) => o.sid == s && o.st == "delivered")
+          .reduce((a, o) => a + o.total, 0) -
+        S.pays.filter((x) => x.sid == s).reduce((a, x) => a + x.a, 0);
+      const paid = (o) => S.orders.length && debt() <= 0;
+      function toast(x) {
+        const e = $("#tt");
+        e.innerHTML = '<div class="toast">' + x + "</div>";
+        setTimeout(() => (e.innerHTML = ""), 1800);
+      }
+      function head() {
+        if (!S.user) {
+          $("#hd").innerHTML = "";
+          return;
+        }
+        const nav =
+          S.user == "shop"
+            ? [
+                ["cat", t("cat")],
+                [
+                  "cart",
+                  t("cart") +
+                    " (" +
+                    Object.values(S.cart).reduce((a, b) => a + b, 0) +
+                    ")",
+                ],
+                ["ord", t("ord")],
+                ["fin", t("fin")],
+                ["cus", t("cus")],
+                ["nt", "🔔 " + nc()],
+              ]
+            : [
+                ["adash", t("dash")],
+                ["astr", t("stores")],
+                ["aord", t("orders")],
+                ["aprod", t("prods")],
+                ["prod", t("prodn")],
+                ["dlv", t("dlv")],
+                ["acus", t("cus")],
+                ["afin", t("debts")],
+                ["acat", t("cats")],
+                ["alog", t("alog")],
+                ["aclm", t("clm")],
+              ];
+        $("#hd").innerHTML =
+          '<header><span class="logo">Fab<b>ix</b></span><span style="color:#cfdcff;font-weight:700">' +
+          (S.user == "shop" ? sn(S.sid) : "") +
+          "</span><nav>" +
+          nav
+            .map(
+              (n) =>
+                `<button class="${S.view == n[0] ? "on" : ""}${n[0] == "cart" && S.bump ? " bump" : ""}" data-v="${n[0]}">${n[1]}</button>`,
+            )
+            .join("") +
+          '</nav><button class="sm" data-lang>' +
+          (S.lang == "ru" ? "UZ" : "RU") +
+          '</button><button class="sm" data-out>' +
+          t("out") +
+          "</button></header>";
+        S.bump = false;
+      }
+      function render() {
+        head();
+        const a = $("#app");
+        if (!S.user) {
+          a.innerHTML = `<div class="blob b1"></div><div class="blob b2"></div><div class="login card"><div class="pr"><i class="nz"></i><i class="ob"></i></div><div class="logo">Fab<b style="color:var(--green)">ix</b></div><p class="hint">${S.lang == "ru" ? "Идеи в реальность!" : "G‘oyalar — haqiqatga!"}</p><form id="lf"><label>${t("login")}<input name="l" autocomplete="username" required></label><label>${t("pass")}<input name="p" type="password" autocomplete="current-password" required></label><label class="row"><input type="checkbox" id="sp" style="width:auto"> ${t("show")}</label><div class="err" id="er"></div><button class="btn">${t("go")}</button></form><p class="hint">${t("demo")}</p><button class="btn o" data-lang>${S.lang == "ru" ? "O‘zbekcha" : "Русский"}</button></div>`;
+          return;
+        }
+        if (S.lv !== S.view) {
+          a.classList.add("enter");
+          setTimeout(() => a.classList.remove("enter"), 700);
+          S.lv = S.view;
+        }
+        ({
+          cat: vCat,
+          cart: vCart,
+          ord: vOrd,
+          fin: vFin,
+          aord: vAord,
+          afin: vAfin,
+          aprod: vAprod,
+          prod: vProd,
+          dlv: vDlv,
+          cus: vCus,
+          acus: vAcus,
+          astr: vAstr,
+          nt: vNt,
+          adash: vAdash,
+          acat: vAcat,
+          alog: vAlog,
+          aclm: vAclm,
+        })[S.view]();
+      }
+      function debtBox() {
+        return debt() > 0
+          ? `<div class="debt">⚠️ ${t("debtMsg")}<br>${t("debt")}: ${m(debt())}</div>`
+          : "";
+      }
+      function vCat() {
+        $("#app").innerHTML =
+          debtBox() +
+          `<h2>${t("cat")}</h2><input id="q" placeholder="${t("search")}" value="${S.q}"><div class="chips"><button class="chip ${S.cat == "all" ? "on" : ""}" data-c="all">${t("all")}</button>${CATS.map((c) => `<button class="chip ${S.cat == c[0] ? "on" : ""}" data-c="${c[0]}">${S.lang == "ru" ? c[1] : c[2]}</button>`).join("")}</div><div class="grid" id="gr"></div>`;
+        grid();
+      }
+      function grid() {
+        const q = S.q.toLowerCase();
+        $("#gr").innerHTML = P.filter(
+          (p) =>
+            (S.cat == "all" || p.c == S.cat) && pn(p).toLowerCase().includes(q),
+        )
+          .map((p, k) => {
+            const [s, c] = stat(p);
+            return `<div class="card" style="--i:${k}"><div class="pic">${p.e}</div>${p.n ? '<span class="tag nw">NEW</span> ' : ""}<span class="tag ${c}">${t(s)}</span><h3 style="margin:6px 0">${pn(p)}</h3><div class="price">${m(p.p)}</div><div class="row" style="margin-top:10px"><button class="btn o" data-info="${p.id}">${t("more")}</button><button class="btn g" data-add="${p.id}" ${p.s < 0 ? "disabled" : ""}>${t("add")}</button></div></div>`;
+          })
+          .join("");
+      }
+      function info(id) {
+        const p = P.find((x) => x.id == id);
+        S.modal = id;
+        const d = document.createElement("div");
+        d.id = "md";
+        d.style.cssText =
+          "position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20;padding:16px";
+        d.innerHTML = `<div class="card" style="max-width:420px;width:100%"><div class="pic" style="height:160px;font-size:80px">${p.e}</div><h3>${pn(p)}</h3><p class="hint">Артикул: FX-${String(p.id).padStart(4, "0")} · PLA · 6×6 см · 35 г</p><div class="price">${m(p.p)}</div><div class="row" style="margin:12px 0"><span>${t("qty")}</span><input class="q" id="mq" type="number" min="1" value="1"></div><div class="row"><button class="btn g" id="ma" ${p.s < 0 ? "disabled" : ""}>${t("add")}</button><button class="btn o" id="mc">✕</button></div></div>`;
+        document.body.appendChild(d);
+        d.onclick = (e) => {
+          if (e.target == d || e.target.id == "mc") d.remove();
+        };
+        $("#ma").onclick = () => {
+          const n = Math.max(1, parseInt($("#mq").value) || 1);
+          S.cart[id] = (S.cart[id] || 0) + n;
+          d.remove();
+          toast(t("added"));
+          S.bump = true;
+          head();
+        };
+      }
+      function split(p, q) {
+        const a = p.s > 0 ? Math.min(p.s, q) : 0;
+        return [a, q - a];
+      }
+      function vCart() {
+        const ids = Object.keys(S.cart);
+        if (!ids.length) {
+          $("#app").innerHTML =
+            `<h2>${t("cart")}</h2><div class="card">${t("empty")}</div>`;
+          return;
+        }
+        let tot = 0,
+          cnt = 0;
+        const rows = ids
+          .map((i) => {
+            const p = P.find((x) => x.id == i),
+              q = S.cart[i],
+              [a, b] = split(p, q);
+            tot += p.p * q;
+            cnt += q;
+            return `<tr><td>${p.e} ${pn(p)}</td><td>${m(p.p)}</td><td><input class="q" type="number" min="1" value="${q}" data-q="${i}"></td><td>${m(p.p * q)}</td><td class="hint">${a ? a + " " + t("ready") : ""} ${b ? b + " " + t("make") : ""}</td><td><button class="btn o" data-del="${i}">✕</button></td></tr>`;
+          })
+          .join("");
+        const bl = debt() > 0;
+        $("#app").innerHTML =
+          debtBox() +
+          `<h2>${t("cart")}</h2><div class="card scroll"><table>${rows}</table></div><div class="card row sp" style="margin-top:12px"><div><div>${t("items")}: <b>${cnt}</b></div><div class="price">${t("total")}: ${m(tot)}</div><div class="hint">${t("deliv")}</div></div><button class="btn g" data-co ${bl ? "disabled" : ""}>${t("checkout")}</button></div>`;
+      }
+      function checkout() {
+        if (debt() > 0) {
+          toast(t("debtMsg"));
+          return;
+        } // серверная проверка будет в backend
+        const items = Object.keys(S.cart).map((i) => {
+          const p = P.find((x) => x.id == i),
+            q = S.cart[i],
+            [a, b] = split(p, q);
+          p.s = Math.max(p.s - a, 0) || (p.s < 0 ? -1 : 0);
+          return { pid: p.id, q, pr: p.p, mk: b, ps: b ? "wait" : "-" };
+        });
+        const total = items.reduce((a, x) => a + x.q * x.pr, 0);
+        S.orders.unshift({
+          id: "FX-" + String(seq++).padStart(4, "0"),
+          date: new Date().toISOString().slice(0, 10),
+          sid: S.sid,
+          st: "new",
+          items,
+          total,
+        });
+        S.cart = {};
+        S.view = "ord";
+        toast(t("done"));
+        render();
+      }
+      const ps = (o) =>
+        o.st == "delivered" && debt(o.sid) > 0
+          ? "unpaid"
+          : o.st == "delivered"
+            ? "pay"
+            : "—";
+      function vOrd() {
+        $("#app").innerHTML =
+          `<h2>${t("ord")}</h2><div class="chips">${Object.keys(OF)
+            .map(
+              (k) =>
+                `<button class="chip ${(S.of || "all") == k ? "on" : ""}" data-of="${k}">${t("of")[k]}</button>`,
+            )
+            .join("")}</div>` +
+          (ol().length
+            ? ol()
+                .map(
+                  (o) =>
+                    `<div class="card" style="margin-bottom:10px"><div class="row sp"><b>${o.id}</b><span class="tag t-or">${t("stat")[o.st]}</span></div><div class="hint">${o.date} · ${o.items.reduce((a, x) => a + x.q, 0)} · ${ps(o) == "—" ? "" : t(ps(o))}${o.dl ? " · 🚚 " + o.dl.at : ""}</div>${o.note ? `<div>🛠️ ${o.note}</div>` : ""}${o.items
+                      .map((x) => {
+                        const p = P.find((y) => y.id == x.pid);
+                        return `<div>${p.e} ${pn(p)} × ${x.q}${x.mk ? ` <span class="hint">(${x.q - x.mk} ${t("ready")}, ${x.mk} ${t("make")} — ${t("pst")[x.ps] || ""})</span>` : ""}</div>`;
+                      })
+                      .join(
+                        "",
+                      )}<div class="price">${m(o.total)}</div>${o.st == "delivered" ? clUI(o) : ""}${o.cr == 1 ? `<div class="hint">⏳ ${t("crSent")}</div>` : ["new", "accepted", "processing"].includes(o.st) ? `<button class="btn o" data-cr="${o.id}" style="margin-top:8px">${t("crBtn")}</button>` : ""}</div>`,
+                )
+                .join("")
+            : `<div class="card">${t("noOrd")}</div>`);
+      }
+      function vFin() {
+        const pl = S.pays.filter((x) => x.sid == S.sid),
+          sum = pl.reduce((a, x) => a + x.a, 0);
+        $("#app").innerHTML =
+          debtBox() +
+          `<h2>${t("fin")}</h2><div class="grid"><div class="card"><div class="hint">${t("debt")}</div><div class="price">${m(Math.max(debt(), 0))}</div></div><div class="card"><div class="hint">${t("paidSum")}</div><div class="price">${m(sum)}</div></div></div><h2>${t("payHist")}</h2>` +
+          (pl.length
+            ? `<div class="card scroll"><table>${pl.map((x) => `<tr><td>${x.d}</td><td>${m(x.a)}</td><td>${x.m}</td></tr>`).join("")}</table></div>`
+            : `<div class="card">${t("noPay")}</div>`);
+      }
+      function vAord() {
+        const keys = Object.keys(t("stat"));
+        $("#app").innerHTML =
+          `<h2>${t("orders")}</h2>${crBox()}<div class="card scroll"><table><tr><th>№</th><th>${t("store")}</th><th>${t("date")}</th><th>${t("sum")}</th><th>${t("status")}</th><th>${t("payst")}</th></tr>${S.orders.map((o) => `<tr><td>${o.id}</td><td>${sn(o.sid)}</td><td>${o.date}</td><td>${m(o.total)}</td><td><select data-st="${o.id}">${keys.map((k) => `<option value="${k}" ${k == o.st ? "selected" : ""}>${t("stat")[k]}</option>`).join("")}</select></td><td>${ps(o) == "—" ? "—" : t(ps(o))}</td></tr>`).join("")}</table></div><p class="hint">${S.lang == "ru" ? "Статус «Доставлен» увеличивает долг магазина. Оплата — во вкладке «Долги магазинов»." : "«Yetkazildi» holati do‘kon qarzini oshiradi. To‘lov — «Do‘konlar qarzi» bo‘limida."}</p>`;
+      }
+      function vAfin() {
+        $("#app").innerHTML =
+          `<h2>${t("debts")}</h2><div class="card"><b>Shop</b><div class="price">${t("debt")}: ${m(Math.max(debt(), 0))}</div><div class="row" style="margin-top:10px"><input id="pa" type="number" min="1" placeholder="${t("amount")}" style="max-width:220px"><button class="btn g" data-pay>${t("reg")}</button></div></div>`;
+      }
+      function vCus() {
+        $("#app").innerHTML =
+          debtBox() +
+          `<h2>${t("cus")}</h2><div class="card" style="display:grid;gap:10px;margin-bottom:14px"><input id="r_n" placeholder="${t("rname")}"><div class="row"><input id="r_d" placeholder="${t("rdim")}" style="flex:2;min-width:150px"><input id="r_q" type="number" min="1" value="1" title="${t("qty")}" style="flex:1;min-width:80px"><select id="r_m" style="flex:1;min-width:120px"><option value="">${t("rmat")}</option><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option></select></div><input id="r_c" placeholder="${t("rcm")}"><label class="hint">${t("rfile")}<input id="r_f" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.stl,.obj,.3mf,.step"></label><button class="btn g" data-rq>${t("send")}</button></div><h2>${t("myReq")}</h2>` +
+          (myR().length
+            ? myR()
+                .map(
+                  (r) =>
+                    `<div class="card" style="margin-bottom:10px"><div class="row sp"><b>${r.id}</b><span class="tag t-or">${t("cs")[r.st]}</span></div><div>${r.n} × ${r.q}</div><div class="hint">${r.dim || ""} ${r.mat || ""} ${r.files.length ? "· 📎 " + r.files.length : ""}</div>${r.st == "offered" ? `<div class="debt">${t("offer")}: ${m(r.price)} · ${r.days} ${t("days")}</div><div class="row"><button class="btn g" data-acc="${r.id}" ${debt() > 0 ? "disabled" : ""}>${t("accept")}</button><button class="btn o" data-dec="${r.id}">${t("decline")}</button></div>` : ""}</div>`,
+                )
+                .join("")
+            : `<div class="card">${t("noRows")}</div>`);
+      }
+      function vAcus() {
+        const i = (r, k, l) =>
+          `<input id="c_${r.id}_${k}" type="number" min="0" placeholder="${l}" style="flex:1;min-width:110px">`;
+        $("#app").innerHTML =
+          `<h2>${t("cus")}</h2>` +
+          (S.reqs.length
+            ? S.reqs
+                .map(
+                  (r) =>
+                    `<div class="card" style="margin-bottom:10px"><div class="row sp"><b>${r.id} · ${sn(r.sid)}</b><span class="tag t-or">${t("cs")[r.st]}</span></div><div>${r.n} × ${r.q}</div><div class="hint">${r.dim || ""} ${r.mat || ""} ${r.cm || ""}</div>${r.files.length ? `<div class="hint">📎 ${r.files.join(", ")}</div>` : ""}${r.st == "new" ? `<div class="hint" style="margin-top:8px">${t("calc")}</div><div class="row">${i(r, "m", t("cMat"))}${i(r, "h", t("cH"))}${i(r, "e", t("cE"))}${i(r, "l", t("cL"))}</div><div class="row" style="margin-top:8px">${i(r, "p", t("price"))}${i(r, "d", t("srok"))}<button class="btn g" data-offer="${r.id}">${t("offerBtn")}</button></div>` : r.price ? `<div class="hint">${t("cost")}: ${m(r.cost)} · ${t("price")}: ${m(r.price)} · ${t("margin")}: ${m(r.price - r.cost)}</div>` : ""}</div>`,
+                )
+                .join("")
+            : `<div class="card">${t("noRows")}</div>`);
+      }
+      const sn = (id) =>
+          (S.stores.find((s) => s.id == id) || { name: "—" }).name,
+        mine = () => S.orders.filter((o) => o.sid == S.sid),
+        myR = () => S.reqs.filter((r) => r.sid == S.sid);
+      function vAstr() {
+        const L = S.stores.filter((s) => !s.del);
+        $("#app").innerHTML =
+          `<h2>${t("stores")}</h2><div class="card" style="margin-bottom:14px"><div class="row"><input id="s_n" placeholder="${t("nsName")}" style="flex:2;min-width:140px"><input id="s_ph" placeholder="${t("nsPhone")}" style="flex:1;min-width:130px"><input id="s_a" placeholder="${t("nsAddr")}" style="flex:2;min-width:140px"><input id="s_l" placeholder="${t("login")}" autocomplete="off" style="flex:1;min-width:110px"><input id="s_p" placeholder="${t("pass")}" autocomplete="off" style="flex:1;min-width:110px"><button class="btn g" data-ns>${t("addS")}</button></div></div><div class="card scroll"><table><tr><th>${t("store")}</th><th>${t("nsPhone")}</th><th>${t("login")}</th><th>${t("debt")}</th><th>${t("status")}</th><th></th></tr>${L.map((s) => `<tr><td>${s.name}<div class="hint">${s.addr}</div></td><td>${s.phone}</td><td>${s.login}</td><td>${m(Math.max(debt(s.id), 0))}</td><td><span class="tag ${s.st == "active" ? "t-in" : "t-no"}">${t(s.st)}</span></td><td>${S.cd == s.id ? `${t("sure")} <button class="btn" data-sy="${s.id}">${t("ynY")}</button> <button class="btn o" data-sx>${t("ynN")}</button>` : `<button class="btn o" data-bl="${s.id}">${s.st == "active" ? t("block") : t("unblock")}</button> <button class="btn o" data-sd="${s.id}">${t("delS")}</button>`}</td></tr>`).join("")}</table></div>`;
+      }
+      function vAfin() {
+        $("#app").innerHTML =
+          `<h2>${t("debts")}</h2>` +
+          S.stores
+            .filter((s) => !s.del)
+            .map(
+              (s) =>
+                `<div class="card" style="margin-bottom:10px"><b>${s.name}</b><div class="price">${t("debt")}: ${m(Math.max(debt(s.id), 0))}</div><div class="row" style="margin-top:10px"><input id="pa_${s.id}" type="number" min="1" placeholder="${t("amount")}" style="max-width:220px"><button class="btn g" data-pay="${s.id}">${t("reg")}</button></div></div>`,
+            )
+            .join("");
+      }
+      function fly(el, em) {
+        const to = document.querySelector("nav [data-v=cart]");
+        if (!to || !el || matchMedia("(prefers-reduced-motion:reduce)").matches)
+          return;
+        const a = el.getBoundingClientRect(),
+          b = to.getBoundingClientRect(),
+          s = document.createElement("span");
+        s.textContent = em;
+        s.style.cssText =
+          "position:fixed;z-index:30;font-size:28px;pointer-events:none;left:" +
+          (a.left + a.width / 2 - 14) +
+          "px;top:" +
+          a.top +
+          "px";
+        document.body.appendChild(s);
+        const dx = b.left + b.width / 2 - a.left - a.width / 2,
+          dy = b.top - a.top;
+        s.animate(
+          [
+            { transform: "translate(0,0) scale(1)", opacity: 1 },
+            {
+              transform: `translate(${dx * 0.5}px,${dy - 80}px) scale(1.3) rotate(120deg)`,
+              opacity: 1,
+              offset: 0.45,
+            },
+            {
+              transform: `translate(${dx}px,${dy}px) scale(.3) rotate(360deg)`,
+              opacity: 0.2,
+            },
+          ],
+          { duration: 700, easing: "cubic-bezier(.4,0,.2,1)" },
+        ).onfinish = () => s.remove();
+      }
+      let dr = null;
+      document.addEventListener(
+        "wheel",
+        (e) => {
+          const c = e.target.closest(".chips");
+          if (
+            c &&
+            c.scrollWidth > c.clientWidth &&
+            Math.abs(e.deltaY) > Math.abs(e.deltaX)
+          ) {
+            c.scrollLeft += e.deltaY;
+            e.preventDefault();
+          }
+        },
+        { passive: false },
+      );
+      document.addEventListener("pointerdown", (e) => {
+        const c = e.target.closest(".chips");
+        if (c && e.pointerType == "mouse")
+          dr = { c, x: e.clientX, l: c.scrollLeft, m: 0 };
+      });
+      document.addEventListener("pointermove", (e) => {
+        if (!dr) return;
+        const dx = e.clientX - dr.x;
+        if (Math.abs(dx) > 4) dr.m = 1;
+        dr.c.scrollLeft = dr.l - dx;
+      });
+      document.addEventListener("pointerup", () => {
+        if (dr && dr.m) setTimeout(() => (dr = null), 0);
+        else dr = null;
+      });
+      document.addEventListener(
+        "click",
+        (e) => {
+          if (dr && dr.m) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        },
+        true,
+      );
+      S.log = [];
+      S.nt = [];
+      const TS = () => new Date().toISOString().slice(0, 16).replace("T", " "),
+        lg = (a) => S.log.unshift({ t: TS(), a }),
+        nf = (sid, x) => S.nt.unshift(Object.assign({ sid, t: TS(), r: 0 }, x)),
+        nc = () => S.nt.filter((n) => n.sid == S.sid && !n.r).length;
+      const OF = {
+          all: () => 1,
+          new: (o) => o.st == "new",
+          proc: (o) => ["accepted", "processing", "waiting"].includes(o.st),
+          prod: (o) => o.st == "production",
+          ready: (o) => o.st == "ready",
+          ship: (o) => o.st == "shipping",
+          deliv: (o) => o.st == "delivered",
+          pay: (o) => ps(o) == "pay",
+          cancelled: (o) => o.st == "cancelled",
+        },
+        ol = () => mine().filter(OF[S.of || "all"]);
+      Object.assign(T.ru, {
+        dash: "Главная",
+        cats: "Категории",
+        alog: "История действий",
+        nt: "Уведомления",
+        dStores: "Магазины",
+        dAct: "Активные магазины",
+        dOrd: "Заказов",
+        dNew: "Новые заказы",
+        dProd: "В производстве",
+        dReady: "Готовы к доставке",
+        dDel: "Доставлено",
+        dDebt: "Общая задолженность",
+        dSales: "Сумма продаж",
+        crBtn: "Запросить отмену",
+        crSent: "Запрос на отмену отправлен",
+        crReq: "Запрос на отмену заказа",
+        crOk: "Отменить заказ",
+        crNo: "Отклонить",
+        ntOrd: "Заказ",
+        ntPay: "Платёж зарегистрирован: ",
+        ntOffer: "Стоимость индивидуального изделия ожидает подтверждения: ",
+        ntRej: "Отмена заказа отклонена: ",
+        of: {
+          all: "Все",
+          new: "Новые",
+          proc: "В обработке",
+          prod: "В производстве",
+          ready: "Готовые",
+          ship: "В доставке",
+          deliv: "Доставленные",
+          pay: "Оплаченные",
+          cancelled: "Отменённые",
+        },
+        addCat: "Добавить категорию",
+        cntP: "товаров",
+        noDel: "Нельзя удалить: в категории есть товары",
+        delC: "Удалить",
+        time: "Время",
+        act: "Действие",
+      });
+      Object.assign(T.uz, {
+        dash: "Bosh sahifa",
+        cats: "Kategoriyalar",
+        alog: "Harakatlar tarixi",
+        nt: "Bildirishnomalar",
+        dStores: "Do‘konlar",
+        dAct: "Faol do‘konlar",
+        dOrd: "Buyurtmalar",
+        dNew: "Yangi buyurtmalar",
+        dProd: "Ishlab chiqarishda",
+        dReady: "Yetkazishga tayyor",
+        dDel: "Yetkazildi",
+        dDebt: "Umumiy qarz",
+        dSales: "Sotuv summasi",
+        crBtn: "Bekor qilishni so‘rash",
+        crSent: "Bekor qilish so‘rovi yuborildi",
+        crReq: "Buyurtmani bekor qilish so‘rovi",
+        crOk: "Buyurtmani bekor qilish",
+        crNo: "Rad etish",
+        ntOrd: "Buyurtma",
+        ntPay: "To‘lov qayd etildi: ",
+        ntOffer: "Individual mahsulot narxi tasdiqlashni kutmoqda: ",
+        ntRej: "Bekor qilish rad etildi: ",
+        of: {
+          all: "Hammasi",
+          new: "Yangi",
+          proc: "Jarayonda",
+          prod: "Ishlab chiqarishda",
+          ready: "Tayyor",
+          ship: "Yo‘lda",
+          deliv: "Yetkazilgan",
+          pay: "To‘langan",
+          cancelled: "Bekor qilingan",
+        },
+        addCat: "Kategoriya qo‘shish",
+        cntP: "ta mahsulot",
+        noDel: "O‘chirib bo‘lmaydi: kategoriyada mahsulot bor",
+        delC: "O‘chirish",
+        time: "Vaqt",
+        act: "Harakat",
+      });
+      const ntx = (n) =>
+        n.pay
+          ? t("ntPay") + m(n.pay)
+          : n.rq
+            ? t("ntOffer") + n.rq
+            : n.rj
+              ? t("ntRej") + n.rj
+              : n.cl
+                ? t("ntCl") + n.cl + ": " + t("cld")[n.dec]
+                : t("ntOrd") + " " + n.id + ": " + t("stat")[n.st];
+      const crBox = () =>
+        S.orders
+          .filter((o) => o.cr == 1)
+          .map(
+            (o) =>
+              `<div class='debt'>${t("crReq")} ${o.id} · ${sn(o.sid)}<div class='row' style='margin-top:8px'><button class='btn g' data-ac='${o.id}'>${t("crOk")}</button><button class='btn o' data-dc='${o.id}'>${t("crNo")}</button></div></div>`,
+          )
+          .join("");
+      function vNt() {
+        const L = S.nt.filter((n) => n.sid == S.sid);
+        L.forEach((n) => (n.r = 1));
+        head();
+        $("#app").innerHTML =
+          `<h2>${t("nt")}</h2>` +
+          (L.length
+            ? L.map(
+                (n) =>
+                  `<div class='card' style='margin-bottom:8px'>${ntx(n)}<div class='hint'>${n.t}</div></div>`,
+              ).join("")
+            : `<div class='card'>${t("noRows")}</div>`);
+      }
+      function vAdash() {
+        const O = S.orders,
+          c = (f) => O.filter(f).length,
+          A = S.stores.filter((s) => !s.del),
+          dt = A.reduce((a, s) => a + Math.max(debt(s.id), 0), 0),
+          sl = O.filter((o) => o.st != "cancelled").reduce(
+            (a, o) => a + o.total,
+            0,
+          );
+        const K = [
+          [t("dStores"), A.length],
+          [t("dAct"), A.filter((s) => s.st == "active").length],
+          [t("dOrd"), O.length],
+          [t("dNew"), c((o) => o.st == "new")],
+          [t("dProd"), c((o) => ["waiting", "production"].includes(o.st))],
+          [t("dReady"), c((o) => o.st == "ready")],
+          [t("dDel"), c((o) => o.st == "delivered")],
+          [t("dDebt"), dt, 1],
+          [t("dSales"), sl, 1],
+        ];
+        $("#app").innerHTML =
+          `<h2>${t("dash")}</h2>${crBox()}<div class='grid'>${K.map((k, i) => `<div class='card' style='--i:${i}'><div class='hint'>${k[0]}</div><div class='price' data-n='${k[1]}' ${k[2] ? "data-m='1'" : ""}>0</div></div>`).join("")}</div>`;
+        document.querySelectorAll("#app [data-n]").forEach((el) => {
+          const v = +el.dataset.n,
+            s = performance.now(),
+            f = (x) => {
+              const p = Math.min((x - s) / 800, 1),
+                n = Math.round(v * (1 - Math.pow(1 - p, 3)));
+              el.textContent = el.dataset.m ? m(n) : n;
+              if (p < 1) requestAnimationFrame(f);
+            };
+          requestAnimationFrame(f);
+        });
+      }
+      function vAcat() {
+        $("#app").innerHTML =
+          `<h2>${t("cats")}</h2><div class='card row' style='margin-bottom:14px'><input id='c_ru' placeholder='${t("nm")}' style='flex:1;min-width:150px'><input id='c_uz' placeholder='${t("nm2")}' style='flex:1;min-width:150px'><button class='btn g' data-ncat>${t("addCat")}</button></div><div class='card scroll'><table>${CATS.map((c) => `<tr><td>${c[1]}</td><td>${c[2]}</td><td>${P.filter((p) => p.c == c[0]).length} ${t("cntP")}</td><td><button class='btn o' data-cd='${c[0]}'>${t("delC")}</button></td></tr>`).join("")}</table></div>`;
+      }
+      function vAlog() {
+        $("#app").innerHTML =
+          `<h2>${t("alog")}</h2>` +
+          (S.log.length
+            ? `<div class='card scroll'><table><tr><th>${t("time")}</th><th>${t("act")}</th></tr>${S.log
+                .slice(0, 100)
+                .map((l) => `<tr><td>${l.t}</td><td>${l.a}</td></tr>`)
+                .join("")}</table></div>`
+            : `<div class='card'>${t("noRows")}</div>`);
+      }
+      S.cl = [];
+      Object.assign(T.ru, {
+        clm: "Претензии",
+        clt: {
+          dmg: "Изделие повреждено",
+          wrong: "Не соответствует заказу",
+          qty: "Неправильное количество",
+          defect: "Дефект изготовления",
+          other: "Другое",
+        },
+        cld: {
+          replace: "Замена изделия",
+          reprint: "Повторное изготовление",
+          refund: "Возврат средств",
+          partial: "Частичная компенсация",
+          reject: "Отказ",
+        },
+        clBtn: "Сообщить о проблеме",
+        clSent: "Претензия отправлена",
+        clNew: "на рассмотрении",
+        clDo: "Решить",
+        ntCl: "Решение по претензии ",
+      });
+      Object.assign(T.uz, {
+        clm: "E‘tirozlar",
+        clt: {
+          dmg: "Mahsulot shikastlangan",
+          wrong: "Buyurtmaga mos emas",
+          qty: "Soni noto‘g‘ri",
+          defect: "Ishlab chiqarish nuqsoni",
+          other: "Boshqa",
+        },
+        cld: {
+          replace: "Mahsulotni almashtirish",
+          reprint: "Qayta tayyorlash",
+          refund: "Pulni qaytarish",
+          partial: "Qisman kompensatsiya",
+          reject: "Rad etish",
+        },
+        clBtn: "Muammo haqida xabar berish",
+        clSent: "E‘tiroz yuborildi",
+        clNew: "ko‘rib chiqilmoqda",
+        clDo: "Hal qilish",
+        ntCl: "E‘tiroz bo‘yicha qaror ",
+      });
+      const clUI = (o) =>
+        S.cl
+          .filter((c) => c.oid == o.id)
+          .map(
+            (c) =>
+              `<div class='hint'>⚠️ ${c.id}: ${t("clt")[c.ty]} — ${c.st == "new" ? t("clNew") : t("cld")[c.dec]}</div>`,
+          )
+          .join("") +
+        `<div class='row' style='margin-top:8px'><select id='cl_${o.id}' style='max-width:260px'>${Object.keys(
+          t("clt"),
+        )
+          .map((k) => `<option value='${k}'>${t("clt")[k]}</option>`)
+          .join(
+            "",
+          )}</select><button class='btn o' data-cl='${o.id}'>${t("clBtn")}</button></div>`;
+      function vAclm() {
+        $("#app").innerHTML =
+          `<h2>${t("clm")}</h2>` +
+          (S.cl.length
+            ? S.cl
+                .map(
+                  (c) =>
+                    `<div class='card' style='margin-bottom:10px'><div class='row sp'><b>${c.id} · ${c.oid} · ${sn(c.sid)}</b><span class='tag t-or'>${c.st == "new" ? t("clNew") : t("cld")[c.dec]}</span></div><div>${t("clt")[c.ty]}</div>${
+                      c.st == "new"
+                        ? `<div class='row' style='margin-top:8px'><select id='cd_${c.id}' style='max-width:260px'>${Object.keys(
+                            t("cld"),
+                          )
+                            .map(
+                              (k) =>
+                                `<option value='${k}'>${t("cld")[k]}</option>`,
+                            )
+                            .join(
+                              "",
+                            )}</select><button class='btn g' data-cdn='${c.id}'>${t("clDo")}</button></div>`
+                        : ""
+                    }</div>`,
+                )
+                .join("")
+            : `<div class='card'>${t("noRows")}</div>`);
+      }
+      function sync(o) {
+        if (["shipping", "delivered", "cancelled"].includes(o.st)) return;
+        const a = o.items.filter((x) => x.mk > 0).map((x) => x.ps);
+        if (!a.length) return;
+        o.st = a.every((s) => s == "ready")
+          ? "ready"
+          : a.some((s) => s != "wait")
+            ? "production"
+            : "waiting";
+      }
+      function vAprod() {
+        const cn = (c) => {
+          const k = CATS.find((x) => x[0] == c);
+          return S.lang == "ru" ? k[1] : k[2];
+        };
+        $("#app").innerHTML =
+          `<h2>${t("prods")}</h2><div class="card" style="margin-bottom:14px"><div class="row"><input id="n_ru" placeholder="${t("nm")}" style="flex:2;min-width:150px"><input id="n_uz" placeholder="${t("nm2")}" style="flex:2;min-width:150px"><input id="n_p" type="number" min="1" placeholder="${t("pr")}" style="flex:1;min-width:110px"><input id="n_s" type="number" min="0" placeholder="${t("stk")}" style="flex:1;min-width:90px"><select id="n_c" style="flex:1;min-width:140px">${CATS.map((c) => `<option value="${c[0]}">${cn(c[0])}</option>`).join("")}</select><button class="btn g" data-np>${t("addp")}</button></div></div><div class="card scroll"><table><tr><th></th><th>${t("nm")}</th><th>${t("catg")}</th><th>${t("pr")}</th><th>${t("stk")}</th><th></th></tr>${P.map((p) => `<tr><td>${p.e}</td><td>${pn(p)}</td><td>${cn(p.c)}</td><td><input type="number" min="1" style="width:120px" value="${p.p}" data-pr="${p.id}"></td><td>${p.s < 0 ? `<span class="tag t-no">${t("archd")}</span>` : `<input class="q" type="number" min="0" value="${p.s}" data-sk="${p.id}">`}</td><td><button class="btn o" data-arch="${p.id}">${p.s < 0 ? t("rest") : t("arch")}</button></td></tr>`).join("")}</table></div>`;
+      }
+      function vProd() {
+        const r = [];
+        S.orders.forEach((o) => {
+          if (["delivered", "cancelled"].includes(o.st)) return;
+          o.items.forEach((x) => {
+            if (x.mk > 0) r.push([o, x]);
+          });
+        });
+        $("#app").innerHTML =
+          `<h2>${t("prodn")}</h2>` +
+          (r.length
+            ? `<div class="card scroll"><table><tr><th>№</th><th>${t("cat")}</th><th>${t("qty")}</th><th>PLA</th><th>${t("date")}</th><th>${t("status")}</th></tr>${r
+                .map(([o, x]) => {
+                  const p = P.find((y) => y.id == x.pid);
+                  return `<tr><td>${o.id}</td><td>${p.e} ${pn(p)}</td><td>${x.mk}</td><td>6×6 см · 35 г</td><td>${o.date}</td><td><select data-pi="${o.id}|${x.pid}">${Object.keys(
+                    t("pst"),
+                  )
+                    .map(
+                      (k) =>
+                        `<option value="${k}" ${k == x.ps ? "selected" : ""}>${t("pst")[k]}</option>`,
+                    )
+                    .join("")}</select></td></tr>`;
+                })
+                .join("")}</table></div>`
+            : `<div class="card">${t("noRows")}</div>`);
+      }
+      function vDlv() {
+        const a = S.orders.filter((o) => ["ready", "shipping"].includes(o.st)),
+          d = S.orders.filter((o) => o.dl);
+        $("#app").innerHTML =
+          `<h2>${t("dlv")}</h2>` +
+          (a.length
+            ? a
+                .map(
+                  (o) =>
+                    `<div class="card row sp" style="margin-bottom:10px"><div><b>${o.id}</b> · ${sn(o.sid)} · ${m(o.total)}<div class="hint">${t("stat")[o.st]}</div></div>${o.st == "ready" ? `<button class="btn o" data-dl="${o.id}" data-a="ship">${t("toShip")}</button>` : `<button class="btn g" data-dl="${o.id}" data-a="done">${t("confirmD")}</button>`}</div>`,
+                )
+                .join("")
+            : `<div class="card">${t("noRows")}</div>`) +
+          `<h2>${t("delivd")}</h2>` +
+          (d.length
+            ? `<div class="card scroll"><table>${d.map((o) => `<tr><td>${o.id}</td><td>${o.dl.at}</td><td>${t("by")}: ${o.dl.by}</td></tr>`).join("")}</table></div>`
+            : `<div class="card">${t("noRows")}</div>`);
+      }
+      document.addEventListener("click", (e) => {
+        const d = e.target.closest(
+          "[data-v],[data-c],[data-add],[data-info],[data-del],[data-co],[data-out],[data-lang],[data-pay],[data-dl],[data-arch],[data-np],[data-rq],[data-offer],[data-acc],[data-dec],[data-ns],[data-bl],[data-sd],[data-sx],[data-sy],[data-of],[data-cr],[data-ac],[data-dc],[data-ncat],[data-cd],[data-cl],[data-cdn]",
+        );
+        if (!d) return;
+        const D = d.dataset;
+        if ("v" in D) {
+          S.view = D.v;
+          render();
+        } else if ("c" in D) {
+          S.cat = D.c;
+          vCat();
+        } else if ("add" in D) {
+          S.cart[D.add] = (S.cart[D.add] || 0) + 1;
+          toast(t("added"));
+          S.bump = true;
+          head();
+          fly(d, P.find((x) => x.id == D.add).e);
+        } else if ("info" in D) info(+D.info);
+        else if ("del" in D) {
+          delete S.cart[D.del];
+          render();
+        } else if ("co" in D) checkout();
+        else if ("out" in D) {
+          S.user = null;
+          S.lv = null;
+          S.cart = {};
+          render();
+        } else if ("lang" in D) {
+          S.lang = S.lang == "ru" ? "uz" : "ru";
+          document.documentElement.lang = S.lang;
+          render();
+        } else if ("ns" in D) {
+          const g = (i) =>
+              $("#" + i)
+                .value.trim()
+                .replace(/[<>&"]/g, ""),
+            n = g("s_n"),
+            l = $("#s_l").value.trim(),
+            p = $("#s_p").value;
+          if (!n || !/^[a-z0-9_.-]+$/i.test(l) || p.length < 6) {
+            toast(t("fillS"));
+            return;
+          }
+          if (l == "admin" || S.stores.some((s) => !s.del && s.login == l)) {
+            toast(t("dupL"));
+            return;
+          }
+          S.stores.push({
+            id: Math.max(...S.stores.map((s) => s.id)) + 1,
+            name: n,
+            phone: g("s_ph"),
+            addr: g("s_a"),
+            login: l,
+            pw: p,
+            st: "active",
+          });
+          toast("✓");
+          vAstr();
+        } else if ("bl" in D) {
+          const s = S.stores.find((x) => x.id == D.bl);
+          s.st = s.st == "active" ? "blocked" : "active";
+          vAstr();
+        } else if ("sd" in D) {
+          S.cd = +D.sd;
+          vAstr();
+        } else if ("sx" in D) {
+          S.cd = 0;
+          vAstr();
+        } else if ("sy" in D) {
+          const s = S.stores.find((x) => x.id == D.sy);
+          S.cd = 0;
+          if (debt(s.id) > 0) toast(t("hasDebt"));
+          else s.del = true;
+          vAstr();
+        } else if ("rq" in D) {
+          const g = (i) =>
+              $("#" + i)
+                .value.trim()
+                .replace(/[<>&"]/g, ""),
+            n = g("r_n");
+          if (!n) {
+            toast(t("fillr"));
+            return;
+          }
+          const fl = [...$("#r_f").files];
+          if (
+            fl.some(
+              (f) =>
+                !/\.(jpe?g|png|webp|stl|obj|3mf|step)$/i.test(f.name) ||
+                f.size > 10485760,
+            )
+          ) {
+            toast(t("badf"));
+            return;
+          }
+          S.reqs.unshift({
+            sid: S.sid,
+            id: "CR-" + String(S.reqs.length + 1).padStart(4, "0"),
+            n,
+            dim: g("r_d"),
+            q: Math.max(1, parseInt(g("r_q")) || 1),
+            mat: g("r_m"),
+            cm: g("r_c"),
+            files: fl.map((f) => f.name),
+            st: "new",
+            date: new Date().toISOString().slice(0, 10),
+          });
+          toast(t("sent"));
+          vCus();
+        } else if ("offer" in D) {
+          const r = S.reqs.find((x) => x.id == D.offer),
+            v = (k) => parseInt($("#c_" + r.id + "_" + k).value) || 0;
+          if (!(v("p") > 0)) {
+            toast(t("fillr"));
+            return;
+          }
+          r.cost = v("m") + v("h") + v("e") + v("l");
+          r.price = v("p");
+          r.days = v("d") || 3;
+          r.st = "offered";
+          lg(r.id + ": " + m(r.price));
+          nf(r.sid, { rq: r.id });
+          toast("✓");
+          vAcus();
+        } else if ("acc" in D) {
+          const r = S.reqs.find((x) => x.id == D.acc);
+          if (debt() > 0) {
+            toast(t("debtMsg"));
+            return;
+          }
+          r.st = "confirmed";
+          S.orders.unshift({
+            id: "FX-" + String(seq++).padStart(4, "0"),
+            date: new Date().toISOString().slice(0, 10),
+            sid: r.sid,
+            st: "accepted",
+            items: [],
+            total: r.price,
+            note: r.id + ": " + r.n + " × " + r.q,
+          });
+          toast(t("done"));
+          vCus();
+        } else if ("dec" in D) {
+          S.reqs.find((x) => x.id == D.dec).st = "declined";
+          vCus();
+        } else if ("dl" in D) {
+          const o = S.orders.find((x) => x.id == D.dl);
+          if (D.a == "ship") o.st = "shipping";
+          else {
+            const n = new Date();
+            o.st = "delivered";
+            o.dl = {
+              at:
+                n.toISOString().slice(0, 10) +
+                " " +
+                n.toTimeString().slice(0, 5),
+              by: "admin",
+            };
+          }
+          lg(o.id + ": " + t("stat")[o.st]);
+          nf(o.sid, { id: o.id, st: o.st });
+          vDlv();
+        } else if ("arch" in D) {
+          const p = P.find((x) => x.id == D.arch);
+          p.s = p.s < 0 ? 0 : -1;
+          lg(pn(p) + ": " + (p.s < 0 ? t("arch") : t("rest")));
+          vAprod();
+        } else if ("of" in D) {
+          S.of = D.of;
+          vOrd();
+        } else if ("cr" in D) {
+          const o = S.orders.find((x) => x.id == D.cr);
+          o.cr = 1;
+          lg(o.id + ": " + t("crSent"));
+          toast(t("crSent"));
+          vOrd();
+        } else if ("ac" in D) {
+          const o = S.orders.find((x) => x.id == D.ac);
+          o.st = "cancelled";
+          o.cr = 2;
+          lg(o.id + ": " + t("stat").cancelled);
+          nf(o.sid, { id: o.id, st: "cancelled" });
+          vAord();
+        } else if ("dc" in D) {
+          const o = S.orders.find((x) => x.id == D.dc);
+          o.cr = 0;
+          lg(o.id + ": " + t("crNo"));
+          nf(o.sid, { rj: o.id });
+          vAord();
+        } else if ("ncat" in D) {
+          const a = $("#c_ru")
+              .value.trim()
+              .replace(/[<>&"]/g, ""),
+            b = $("#c_uz")
+              .value.trim()
+              .replace(/[<>&"]/g, "");
+          if (!a) {
+            toast(t("fillp"));
+            return;
+          }
+          CATS.push(["c" + Date.now(), a, b || a]);
+          lg(t("addCat") + ": " + a);
+          vAcat();
+        } else if ("cl" in D) {
+          const o = S.orders.find((x) => x.id == D.cl);
+          S.cl.unshift({
+            id: "CL-" + String(S.cl.length + 1).padStart(4, "0"),
+            sid: o.sid,
+            oid: o.id,
+            ty: $("#cl_" + o.id).value,
+            st: "new",
+            dec: "",
+          });
+          lg(o.id + ": " + t("clSent"));
+          toast(t("clSent"));
+          vOrd();
+        } else if ("cdn" in D) {
+          const c = S.cl.find((x) => x.id == D.cdn);
+          c.dec = $("#cd_" + c.id).value;
+          c.st = "done";
+          lg(c.id + ": " + t("cld")[c.dec]);
+          nf(c.sid, { cl: c.id, dec: c.dec });
+          vAclm();
+        } else if ("cd" in D) {
+          const i = CATS.findIndex((c) => c[0] == D.cd);
+          if (P.some((p) => p.c == D.cd)) {
+            toast(t("noDel"));
+            return;
+          }
+          lg(t("cats") + ": − " + CATS[i][1]);
+          CATS.splice(i, 1);
+          if (S.cat == D.cd) S.cat = "all";
+          vAcat();
+        } else if ("np" in D) {
+          const g = (i) => $("#" + i).value.replace(/[<>&"]/g, "");
+          const ru = g("n_ru").trim(),
+            pr = parseInt(g("n_p"));
+          if (!ru || !(pr > 0)) {
+            toast(t("fillp"));
+            return;
+          }
+          P.push({
+            id: Math.max(...P.map((x) => x.id)) + 1,
+            c: g("n_c"),
+            ru,
+            uz: g("n_uz").trim() || ru,
+            p: pr,
+            s: Math.max(0, parseInt(g("n_s")) || 0),
+            e: "📦",
+            n: 1,
+          });
+          vAprod();
+        } else if ("pay" in D) {
+          const a = parseInt($("#pa_" + D.pay).value);
+          if (!(a > 0)) return;
+          S.pays.unshift({
+            sid: +D.pay,
+            d: new Date().toISOString().slice(0, 10),
+            a,
+            m: S.lang == "ru" ? "Наличные" : "Naqd",
+          });
+          lg(sn(+D.pay) + ": +" + m(a));
+          nf(+D.pay, { pay: a });
+          toast(t("paidOk"));
+          vAfin();
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id == "q") {
+          S.q = e.target.value;
+          grid();
+        }
+        if (e.target.id == "sp")
+          $("#lf").p.type = e.target.checked ? "text" : "password";
+        if (e.target.dataset.q) {
+          S.cart[e.target.dataset.q] = Math.max(
+            1,
+            parseInt(e.target.value) || 1,
+          );
+        }
+      });
+      document.addEventListener("change", (e) => {
+        if (e.target.dataset.q) vCart();
+        if (e.target.dataset.pr) {
+          const p = P.find((x) => x.id == e.target.dataset.pr),
+            v = parseInt(e.target.value);
+          if (v > 0) p.p = v;
+          toast("✓");
+        }
+        if (e.target.dataset.sk) {
+          const p = P.find((x) => x.id == e.target.dataset.sk);
+          p.s = Math.max(0, parseInt(e.target.value) || 0);
+          toast("✓");
+        }
+        if (e.target.dataset.pi) {
+          const [oid, pid] = e.target.dataset.pi.split("|");
+          const o = S.orders.find((x) => x.id == oid);
+          o.items.find((x) => x.pid == pid).ps = e.target.value;
+          sync(o);
+          vProd();
+        }
+        if (e.target.dataset.st) {
+          const o = S.orders.find((o) => o.id == e.target.dataset.st);
+          o.st = e.target.value;
+          lg(o.id + ": " + t("stat")[o.st]);
+          nf(o.sid, { id: o.id, st: o.st });
+          vAord();
+        }
+        if (e.target.id == "sp")
+          $("#lf").p.type = e.target.checked ? "text" : "password";
+      });
+      document.addEventListener("submit", (e) => {
+        if (e.target.id != "lf") return;
+        e.preventDefault();
+        const l = e.target.l.value.trim(),
+          p = e.target.p.value;
+        const st = S.stores.find((x) => !x.del && x.login == l && x.pw == p);
+        if (st && st.st == "blocked") {
+          $("#er").textContent = t("blk");
+          return;
+        }
+        if (st) {
+          S.user = "shop";
+          S.sid = st.id;
+          S.view = "cat";
+          S.cart = {};
+        } else if (l == "admin" && p == "admin123") {
+          S.user = "admin";
+          S.view = "adash";
+        } else {
+          $("#er").textContent = t("bad");
+          return;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>
