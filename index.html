@@ -264,6 +264,20 @@
         margin: 8vh auto;
         text-align: center;
       }
+      .lang-switch {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 10;
+        margin: 0;
+        box-shadow: 0 6px 18px #0d1b4c22;
+      }
+      @media (max-width: 600px) {
+        .lang-switch {
+          top: 12px;
+          right: 12px;
+        }
+      }
       .login .logo {
         font-size: 56px;
         color: var(--navy);
@@ -1077,7 +1091,7 @@
         head();
         const a = $("#app");
         if (!S.user) {
-          a.innerHTML = `<div class="blob b1"></div><div class="blob b2"></div><div class="login card"><div class="pr"><i class="nz"></i><i class="ob"></i></div><div class="logo">Fab<b style="color:var(--green)">ix</b></div><p class="hint">${S.lang == "ru" ? "Идеи в реальность!" : "G‘oyalar — haqiqatga!"}</p><form id="lf"><label>${t("login")}<input name="l" autocomplete="username" required></label><label>${t("pass")}<input name="p" type="password" autocomplete="current-password" required></label><label class="row"><input type="checkbox" id="sp" style="width:auto"> ${t("show")}</label><div class="err" id="er"></div><button class="btn">${t("go")}</button></form><button class="btn o" data-lang>${S.lang == "ru" ? "O‘zbekcha" : "Русский"}</button></div>`;
+          a.innerHTML = `<div class="blob b1"></div><div class="blob b2"></div><div class="login card"><div class="pr"><i class="nz"></i><i class="ob"></i></div><div class="logo">Fab<b style="color:var(--green)">ix</b></div><p class="hint">${S.lang == "ru" ? "Идеи в реальность!" : "G‘oyalar — haqiqatga!"}</p><form id="lf"><label>${t("login")}<input name="l" autocomplete="username" required></label><label>${t("pass")}<input name="p" type="password" autocomplete="current-password" required></label><label class="row"><input type="checkbox" id="sp" style="width:auto"> ${t("show")}</label><div class="err" id="er"></div><button class="btn">${t("go")}</button></form></div><button class="btn o lang-switch" data-lang>${S.lang == "ru" ? "O‘zbekcha" : "Русский"}</button>`;
           return;
         }
         if (S.lv !== S.view) {
